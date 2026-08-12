@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALFA | Defensa BI + IA</title>
+    <link rel="stylesheet" href="./vendor/reveal.css" />
+    <link rel="stylesheet" href="./vendor/black.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="field"></canvas>
+    <div class="holo-noise" aria-hidden="true"></div>
+    <div class="brand-frame" aria-hidden="true">
+      <img class="brand-logo" src="./assets/alfa-logo.png" alt="" />
+      <div class="deck-label">ALFA BOLIVIA / BI + IA</div>
+      <div class="signal-line"></div>
+      <div class="stage-chip" id="stageChip">BI / 01</div>
+      <div class="click-countdown" id="clickCountdown">
+        <span>clicks</span>
+        <strong>0</strong>
+      </div>
+      <div class="stage-progress">
+        <div class="stage-meta">
+          <span>BI</span>
+          <span>IA</span>
+        </div>
+        <div class="stage-track">
+          <i class="bi-zone"></i>
+          <i class="ai-zone"></i>
+          <b id="deckProgressFill"></b>
+          <em></em>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="slides">
+        <section class="slide bi intuition" data-section="bi">
+          <p class="kicker">Business Intelligence / 01</p>
+          <h1>La intuición ya no alcanza</h1>
+          <p class="claim fragment fade-up" data-fragment-index="1">
+            La experiencia sigue siendo valiosa. Ahora se potencia con información confiable.
+          </p>
+          <div class="data-switch" aria-hidden="true">
+            <span class="fragment fade-right" data-fragment-index="2">INTUICIÓN</span>
+            <b class="fragment grow-line" data-fragment-index="3"></b>
+            <span class="fragment fade-left accent" data-fragment-index="4">DATO</span>
+          </div>
+          <div class="waterfall wf-intuition fragment fade-up" data-fragment-index="5" aria-hidden="true">
+            <div class="waterfall-head">
+              <span>cascada de decisión</span>
+              <strong>+ certeza</strong>
+            </div>
+            <div class="waterfall-grid">
+              <div class="wf-col start" style="--h: 42%; --b: 0%"><i></i><small>experiencia</small></div>
+              <div class="wf-col gain" style="--h: 22%; --b: 42%"><i></i><small>dato</small></div>
+              <div class="wf-col gain" style="--h: 18%; --b: 64%"><i></i><small>criterio</small></div>
+              <div class="wf-col total" style="--h: 82%; --b: 0%"><i></i><small>decisión</small></div>
+            </div>
+          </div>
+          <aside class="notes">
+            Cambio de la Intuición al Dato. Hoy quiero hablarles de algo que va mucho más allá de un dashboard o unas gráficas. Estamos construyendo una nueva forma de trabajar en Alfa Inmobiliaria Bolivia: tomar decisiones basadas en datos reales. La experiencia seguirá siendo importante, pero ahora agregamos información confiable, ordenada y disponible para tomar mejores decisiones.
+          </aside>
+        </section>
+
+        <section class="slide bi offices" data-section="bi">
+          <p class="kicker">Business Intelligence / 02</p>
+          <h2>La oficina deja de ser una caja negra</h2>
+          <p class="claim fragment fade-up" data-fragment-index="1">
+            Medimos activación, productividad y cierres para encontrar dónde está la oportunidad.
+          </p>
+          <div class="radar fragment zoom-in" data-fragment-index="2" aria-hidden="true">
+            <span>asesores activos</span>
+            <span>producción real</span>
+            <span>cierres</span>
+            <span>tiempo de conversión</span>
+          </div>
+          <div class="waterfall wf-office fragment fade-up" data-fragment-index="3" aria-hidden="true">
+            <div class="waterfall-head">
+              <span>cascada de oportunidad</span>
+              <strong>+ foco</strong>
+            </div>
+            <div class="waterfall-grid">
+              <div class="wf-col start" style="--h: 40%; --b: 0%"><i></i><small>red</small></div>
+              <div class="wf-col gain" style="--h: 24%; --b: 40%"><i></i><small>activación</small></div>
+              <div class="wf-col gain" style="--h: 18%; --b: 64%"><i></i><small>cierres</small></div>
+              <div class="wf-col loss" style="--h: 14%; --b: 68%"><i></i><small>fricción</small></div>
+              <div class="wf-col total" style="--h: 68%; --b: 0%"><i></i><small>oportunidad</small></div>
+            </div>
+          </div>
+          <div class="bar-panel office-bars fragment fade-left" data-fragment-index="4" aria-hidden="true">
+            <div class="panel-head">
+              <span>barras de productividad</span>
+              <strong>hover</strong>
+            </div>
+            <div class="bar-stage">
+              <div class="bar-item" style="--h: 72%" data-tip="Activación: asesores con movimiento real">
+                <i></i><span>act.</span>
+              </div>
+              <div class="bar-item" style="--h: 58%" data-tip="Producción: cierres y comisiones generadas">
+                <i></i><span>prod.</span>
+              </div>
+              <div class="bar-item" style="--h: 44%" data-tip="Conversión: velocidad de oportunidad a cierre">
+                <i></i><span>conv.</span>
+              </div>
+              <div class="bar-item" style="--h: 82%" data-tip="Potencial: foco comercial accionable">
+                <i></i><span>pot.</span>
+              </div>
+            </div>
+          </div>
+          <aside class="notes">
+            Oficinas y Red Comercial. BI responde cómo funciona cada oficina y cómo se compara con la red Alfa. No basta decir que una oficina vendió más; ahora preguntamos si aprovecha bien el potencial de sus asesores. Podemos ver asesores activos, producción real, cierres, promedio por asesor, activación, aporte y tiempo de conversión. Esto permite comparar oficinas grandes y pequeñas de forma justa y abrir el detalle hasta asesores y cierres: pasamos de ver el problema a investigar dónde está.
+          </aside>
+        </section>
+
+        <section class="slide bi people" data-section="bi">
+          <p class="kicker">Business Intelligence / 03</p>
+          <h2>De evaluar personas a activar potencial</h2>
+          <p class="claim fragment fade-up" data-fragment-index="1">
+            El dato muestra quién necesita inventario, capacitación o acompañamiento comercial.
+          </p>
+          <div class="activation-map fragment zoom-in" data-fragment-index="2" aria-hidden="true">
+            <div class="pulse p1"></div>
+            <div class="pulse p2"></div>
+            <div class="pulse p3"></div>
+            <strong>ACTIVACIÓN</strong>
+          </div>
+          <div class="advisor-chart fragment fade-up" data-fragment-index="3" aria-hidden="true">
+            <div class="advisor-column" style="--h: 42%"><span></span><small>inventario</small></div>
+            <div class="advisor-column" style="--h: 68%"><span></span><small>proceso</small></div>
+            <div class="advisor-column" style="--h: 86%"><span></span><small>acompañ.</small></div>
+            <div class="advisor-column" style="--h: 58%"><span></span><small>cierres</small></div>
+          </div>
+          <div class="decision-path fragment fade-left" data-fragment-index="4" aria-hidden="true">
+            <span>detectar</span>
+            <b></b>
+            <span>acompañar</span>
+            <b></b>
+            <span>activar</span>
+          </div>
+          <aside class="notes">
+            Desempeño y acompañamiento de asesores. El objetivo no es etiquetar a un asesor como bueno o malo, sino detectar oportunidades de acompañamiento. Podemos identificar asesores activos sin producción, asesores que empiezan a producir, producción sostenida, meses productivos, tiempo hasta la primera comisión, inventario por asesor y necesidades de capacitación. La pregunta deja de ser por qué producen pocos; ahora investigamos si falta inventario, proceso, acompañamiento o activación.
+          </aside>
+        </section>
+
+        <section class="slide bi inventory" data-section="bi">
+          <p class="kicker">Business Intelligence / 04</p>
+          <h2>Inventario y mercado con señales tempranas</h2>
+          <p class="claim fragment fade-up" data-fragment-index="1">
+            Propiedades únicas, envejecimiento, precios y competencia dejan de ser suposiciones.
+          </p>
+          <div class="market-scan fragment zoom-in" data-fragment-index="2" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+            <span>oferta</span>
+            <span>zonas</span>
+            <span>precio</span>
+            <span>demanda</span>
+          </div>
+          <div class="waterfall wf-market fragment fade-up" data-fragment-index="3" aria-hidden="true">
+            <div class="waterfall-head">
+              <span>cascada de valor</span>
+              <strong>precio ajustado</strong>
+            </div>
+            <div class="waterfall-grid">
+              <div class="wf-col start" style="--h: 44%; --b: 0%"><i></i><small>base</small></div>
+              <div class="wf-col gain" style="--h: 18%; --b: 44%"><i></i><small>zona</small></div>
+              <div class="wf-col gain" style="--h: 15%; --b: 62%"><i></i><small>demanda</small></div>
+              <div class="wf-col loss" style="--h: 20%; --b: 57%"><i></i><small>días</small></div>
+              <div class="wf-col total" style="--h: 57%; --b: 0%"><i></i><small>valor</small></div>
+            </div>
+          </div>
+          <div class="scatter-panel market-scatter fragment fade-right" data-fragment-index="4" aria-hidden="true">
+            <div class="panel-head">
+              <span>dispersión de mercado</span>
+              <strong>precio / días</strong>
+            </div>
+            <div class="scatter-stage">
+              <i style="--x: 14%; --y: 62%" data-tip="Zona emergente · 18 días"></i>
+              <i style="--x: 28%; --y: 40%" data-tip="Demanda alta · 24 días"></i>
+              <i style="--x: 42%; --y: 72%" data-tip="Precio envejecido · 61 días"></i>
+              <i style="--x: 57%; --y: 34%" data-tip="Zona caliente · 15 días"></i>
+              <i style="--x: 70%; --y: 54%" data-tip="Competencia media · 39 días"></i>
+              <i style="--x: 84%; --y: 24%" data-tip="Activo premium · 12 días"></i>
+              <b></b>
+            </div>
+          </div>
+          <aside class="notes">
+            Propiedades e inventario. BI busca identificar propiedades únicas, no solo anuncios repetidos. Permite ver inventario, propiedades activas, días publicadas, propiedades envejecidas, reducciones de precio, zonas de concentración y propiedades que necesitan atención. Inteligencia de mercado y competencia: observar oferta externa, ciudades, zonas, tipos de propiedades, evolución de precios y cambios semana a semana. Estar un paso adelante significa dejar de preguntar cómo estará el mercado y empezar a preguntar qué dicen los datos.
+          </aside>
+        </section>
+
+        <section class="slide ai milestone" data-section="ia">
+          <p class="kicker">Inteligencia Artificial / 01</p>
+          <h2>Un hito para el Real Estate boliviano</h2>
+          <p class="claim fragment fade-up" data-fragment-index="1">
+            ALFA anuncia el primer Departamento de Ciencia de Datos e Inteligencia de Negocios del sector inmobiliario en Bolivia.
+          </p>
+          <div class="data-command-center fragment zoom-in" data-fragment-index="2" aria-hidden="true">
+            <div class="command-orbit orbit-a"></div>
+            <div class="command-orbit orbit-b"></div>
+            <div class="command-flow flow-a"></div>
+            <div class="command-flow flow-b"></div>
+            <div class="command-core">
+              <span>DATA</span>
+              <strong>DRIVEN</strong>
+              <small>Real Estate AI</small>
+            </div>
+            <div class="command-panel panel-one">
+              <b>01</b>
+              <span>Captura</span>
+            </div>
+            <div class="command-panel panel-two">
+              <b>02</b>
+              <span>Modelo IA</span>
+            </div>
+            <div class="command-panel panel-three">
+              <b>03</b>
+              <span>Avalúo</span>
+            </div>
+            <div class="command-panel panel-four">
+              <b>04</b>
+              <span>Decisión</span>
+            </div>
+          </div>
+          <div class="neural-mesh fragment fade-up" data-fragment-index="3" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="timeline-chips fragment fade-left" data-fragment-index="4" aria-hidden="true">
+            <span>intuición</span>
+            <b></b>
+            <span>ciencia de datos</span>
+            <b></b>
+            <span>IA propia</span>
+          </div>
+          <aside class="notes">
+            Buenas noches a los medios de comunicación, aliados estratégicos y familia ALFA Bolivia. Hoy no presentamos una actualización de software ni herramientas comerciales convencionales. Marcamos un hito sin precedentes al anunciar la creación del primer Departamento de Ciencia de Datos e Inteligencia de Negocios del sector inmobiliario en Bolivia. Mientras la industria tradicional decide por intuición, percepción o especulación, ALFA consolida la era del Data-Driven Real Estate.
+          </aside>
+        </section>
+
+        <section class="slide ai enterprise" data-section="ia">
+          <p class="kicker">Inteligencia Artificial / 02</p>
+          <h2>No adoptamos tecnología. La construimos.</h2>
+          <p class="claim fragment fade-up" data-fragment-index="1">
+            Ingeniería propia, gobernanza de datos y rigor matemático adaptados al mercado boliviano.
+          </p>
+          <div class="architecture-panel fragment fade-left" data-fragment-index="2" aria-hidden="true">
+            <div class="architecture-head">
+              <span>arquitectura propietaria</span>
+              <strong>enterprise core</strong>
+            </div>
+            <div class="architecture-map">
+              <svg class="architecture-lines" viewBox="0 0 440 250" preserveAspectRatio="none">
+                <path class="arch-path path-a" d="M220 126 L96 62" />
+                <path class="arch-path path-b" d="M220 126 L340 64" />
+                <path class="arch-path path-c" d="M220 126 L98 190" />
+                <path class="arch-path path-d" d="M220 126 L342 188" />
+              </svg>
+              <div class="arch-node arch-core">
+                <b>ALFA CORE</b>
+                <small>cerebro analítico</small>
+                <i>99.2%</i>
+              </div>
+              <div class="arch-node arch-governance">
+                <b>Gobernanza</b>
+                <small>reglas + trazabilidad</small>
+              </div>
+              <div class="arch-node arch-software">
+                <b>Software propio</b>
+                <small>adaptado a Bolivia</small>
+              </div>
+              <div class="arch-node arch-rigor">
+                <b>Rigor técnico</b>
+                <small>validación matemática</small>
+              </div>
+              <div class="arch-node arch-scale">
+                <b>Escala enterprise</b>
+                <small>seguridad + respuesta</small>
+              </div>
+            </div>
+            <div class="architecture-metrics">
+              <span>calidad <b>96%</b></span>
+              <span>latencia <b>real-time</b></span>
+              <span>control <b>propio</b></span>
+            </div>
+          </div>
+          <div class="data-pipeline fragment fade-up" data-fragment-index="3" aria-hidden="true">
+            <div class="pipeline-lane">
+              <div class="pipeline-step">
+                <b>01</b>
+                <span>captura</span>
+                <small>portales + CRM</small>
+              </div>
+              <i></i>
+              <div class="pipeline-step">
+                <b>02</b>
+                <span>limpieza</span>
+                <small>dedupe + calidad</small>
+              </div>
+              <i></i>
+              <div class="pipeline-step">
+                <b>03</b>
+                <span>modelo</span>
+                <small>features + IA</small>
+              </div>
+              <i></i>
+              <div class="pipeline-step">
+                <b>04</b>
+                <span>decisión</span>
+                <small>avalúo + acción</small>
+              </div>
+            </div>
+            <div class="pipeline-readout">
+              <span>flujo gobernado</span>
+              <strong>datos confiables → decisión ejecutiva</strong>
+            </div>
+          </div>
+          <div class="waterfall wf-enterprise fragment fade-left" data-fragment-index="4" aria-hidden="true">
+            <div class="waterfall-head">
+              <span>cascada enterprise</span>
+              <strong>fiabilidad</strong>
+            </div>
+            <div class="waterfall-grid">
+              <div class="wf-col start" style="--h: 32%; --b: 0%"><i></i><small>datos</small></div>
+              <div class="wf-col gain" style="--h: 20%; --b: 32%"><i></i><small>gobernanza</small></div>
+              <div class="wf-col gain" style="--h: 18%; --b: 52%"><i></i><small>software</small></div>
+              <div class="wf-col gain" style="--h: 16%; --b: 70%"><i></i><small>rigor</small></div>
+              <div class="wf-col total" style="--h: 86%; --b: 0%"><i></i><small>certeza</small></div>
+            </div>
+          </div>
+          <aside class="notes">
+            Durante décadas, el sector inmobiliario operó a ciegas con información desestructurada. Esa opacidad se termina hoy. Para liderar esta transformación no bastaba adoptar tecnología de terceros: era necesario construir tecnología propia. Desplegamos un ecosistema analítico de alta precisión, un cerebro centralizado con gobernanza de datos, rigor matemático y fiabilidad. No dependemos de licencias empaquetadas ni soluciones genéricas del exterior; desarrollamos ingeniería propia adaptada a demografía, topografía y economía boliviana.
+          </aside>
+        </section>
+
+        <section class="slide ai prediction" data-section="ia">
+          <p class="kicker">Inteligencia Artificial / 03</p>
+          <h2>El presente se analiza. El futuro se anticipa.</h2>
+          <p class="claim fragment fade-up" data-fragment-index="1">
+            Modelos propietarios integran inteligencia geoespacial, absorción y velocidad de oferta-demanda.
+          </p>
+          <div class="predictive-sphere fragment zoom-in" data-fragment-index="2" aria-hidden="true">
+            <span class="axis axis-a"></span>
+            <span class="axis axis-b"></span>
+            <span class="axis axis-c"></span>
+            <b>IA</b>
+            <small>forecast engine</small>
+            <i class="orb-dot dot-a"></i>
+            <i class="orb-dot dot-b"></i>
+            <i class="orb-dot dot-c"></i>
+            <i class="orb-dot dot-d"></i>
+          </div>
+          <div class="waterfall wf-prediction fragment fade-up" data-fragment-index="3" aria-hidden="true">
+            <div class="waterfall-head">
+              <span>cascada predictiva</span>
+              <strong>avalúo IA</strong>
+            </div>
+            <div class="waterfall-grid">
+              <div class="wf-col start" style="--h: 38%; --b: 0%"><i></i><small>histórico</small></div>
+              <div class="wf-col gain" style="--h: 19%; --b: 38%"><i></i><small>geo</small></div>
+              <div class="wf-col gain" style="--h: 16%; --b: 57%"><i></i><small>absorción</small></div>
+              <div class="wf-col loss" style="--h: 12%; --b: 61%"><i></i><small>riesgo</small></div>
+              <div class="wf-col total" style="--h: 61%; --b: 0%"><i></i><small>proyección</small></div>
+            </div>
+          </div>
+          <div class="line-panel prediction-lines fragment fade-left" data-fragment-index="4" aria-hidden="true">
+            <div class="panel-head">
+              <span>líneas predictivas</span>
+              <strong>escenarios</strong>
+            </div>
+            <svg viewBox="0 0 760 180" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="confidenceBand" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stop-color="#00d8ff" stop-opacity="0.08" />
+                  <stop offset="58%" stop-color="#ffdf2e" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#ff2448" stop-opacity="0.08" />
+                </linearGradient>
+              </defs>
+              <path class="chart-grid" d="M0 34H760M0 72H760M0 110H760M0 148H760M126 0V170M252 0V170M378 0V170M504 0V170M630 0V170" />
+              <path class="confidence-band" d="M338 88 C420 52 532 32 748 16 L748 78 C540 86 430 104 338 120 Z" />
+              <path class="line muted" d="M12 142 C84 126 134 112 202 116 S300 108 338 88" />
+              <path class="line hot" d="M338 88 C430 62 528 42 748 20" />
+              <path class="line red" d="M338 88 C434 104 554 126 748 148" />
+              <g class="chart-nodes">
+                <circle cx="338" cy="88" r="5" />
+                <circle cx="520" cy="48" r="4" />
+                <circle cx="650" cy="31" r="4" />
+                <circle cx="560" cy="124" r="4" />
+              </g>
+            </svg>
+            <div class="line-legend">
+              <span>histórico</span>
+              <span>IA</span>
+              <span>riesgo</span>
+            </div>
+            <div class="forecast-readout">
+              <span>escenario recomendado</span>
+              <strong>+18% liquidez proyectada</strong>
+            </div>
+          </div>
+          <aside class="notes">
+            El factor disruptivo no se queda en analizar el presente: radica en anticipar el futuro. Con Modelos Propietarios de Inteligencia Artificial y Analítica Predictiva integramos algoritmos avanzados de Inteligencia Geoespacial. Procesamos dinámica microeconómica, índices de absorción y velocidad de oferta y demanda en tiempo real. Así trascendemos la lectura del pasado para proyectar tendencias con precisión científica, elevando liquidez, precisión de valuación y ciclo de conversión para la red.
+          </aside>
+        </section>
+
+        <section class="slide ai standard" data-section="ia">
+          <p class="kicker">Inteligencia Artificial / 04</p>
+          <h2>ALFA dicta el nuevo estándar tecnológico</h2>
+          <p class="claim fragment fade-up" data-fragment-index="1">
+            La inteligencia de mercado llega a franquiciados, brokers, ejecutivos y clientes.
+          </p>
+          <div class="regional-signal fragment zoom-in" data-fragment-index="2" aria-hidden="true">
+            <strong>BOLIVIA</strong>
+            <span>liquidez</span>
+            <span>precisión</span>
+            <span>seguridad</span>
+            <span>velocidad</span>
+          </div>
+          <div class="waterfall wf-standard fragment fade-up" data-fragment-index="3" aria-hidden="true">
+            <div class="waterfall-head">
+              <span>cascada de impacto</span>
+              <strong>estándar regional</strong>
+            </div>
+            <div class="waterfall-grid">
+              <div class="wf-col start" style="--h: 36%; --b: 0%"><i></i><small>mercado</small></div>
+              <div class="wf-col gain" style="--h: 20%; --b: 36%"><i></i><small>valuación</small></div>
+              <div class="wf-col gain" style="--h: 18%; --b: 56%"><i></i><small>liquidez</small></div>
+              <div class="wf-col gain" style="--h: 15%; --b: 74%"><i></i><small>conversión</small></div>
+              <div class="wf-col total" style="--h: 89%; --b: 0%"><i></i><small>ALFA</small></div>
+            </div>
+          </div>
+          <p class="closing-line fragment fade-up" data-fragment-index="4">
+            Ingeniería de datos e inteligencia artificial de clase mundial, desarrollada desde Bolivia.
+          </p>
+          <aside class="notes">
+            Toda esta potencia no queda encerrada en un laboratorio ni en servidores privados. Se traduce en poder directo para franquiciados, brokers, ejecutivos y clientes. Ponemos la inteligencia de mercado más avanzada del país en manos de quienes toman decisiones, garantizando operaciones más rápidas, seguras y rentables. Con este departamento y la expansión en La Paz, ALFA Bolivia no solo se adapta al futuro digital: dicta el estándar tecnológico de la región y demuestra que desde Bolivia se desarrolla ingeniería de datos e inteligencia artificial de clase mundial.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <script src="./vendor/reveal.js"></script>
+    <script src="./vendor/notes.js"></script>
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./slides.js"></script>
+  </body>
+</html>
